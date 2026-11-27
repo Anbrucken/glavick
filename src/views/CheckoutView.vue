@@ -1,7 +1,9 @@
 <script setup>
-import { reactive, ref } from 'vue'
+import { nextTick, reactive, ref } from 'vue'
 
 const submitted = ref(false)
+const reviewing = ref(false)
+const nameInput = ref(null)
 const form = reactive({
   name: '',
   email: '',
@@ -15,11 +17,22 @@ const form = reactive({
   cvc: '',
 })
 
+function reviewOrder() {
+  reviewing.value = true
+}
+
+async function editOrder() {
+  reviewing.value = false
+  await nextTick()
+  nameInput.value?.focus()
+}
+
 function submitDemoOrder() {
   form.cardholder = ''
   form.cardNumber = ''
   form.expiry = ''
   form.cvc = ''
+  reviewing.value = false
   submitted.value = true
 }
 </script>
@@ -35,13 +48,13 @@ function submitDemoOrder() {
     </div>
 
     <div v-else class="checkout-layout">
-      <form class="checkout-form" @submit.prevent="submitDemoOrder">
+      <form v-if="!reviewing" class="checkout-form" @submit.prevent="reviewOrder">
         <fieldset>
           <legend>Kontaktdaten</legend>
           <div class="fields">
             <label class="field">
               <span>Name</span>
-              <input v-model.trim="form.name" autocomplete="name" required />
+              <input ref="nameInput" v-model.trim="form.name" autocomplete="name" required />
             </label>
             <label class="field">
               <span>E-Mail</span>
@@ -60,19 +73,19 @@ function submitDemoOrder() {
           <div class="fields">
             <label class="field field-wide">
               <span>Straße und Hausnummer</span>
-              <input v-model.trim="form.street" autocomplete="street-address" required />
+              <input v-model.trim="form.street" autocomplete="billing street-address" required />
             </label>
             <label class="field">
               <span>Postleitzahl</span>
-              <input v-model.trim="form.postalCode" autocomplete="postal-code" required />
+              <input v-model.trim="form.postalCode" autocomplete="billing postal-code" required />
             </label>
             <label class="field">
               <span>Ort</span>
-              <input v-model.trim="form.city" autocomplete="address-level2" required />
+              <input v-model.trim="form.city" autocomplete="billing address-level2" required />
             </label>
             <label class="field field-wide">
               <span>Land</span>
-              <input v-model.trim="form.country" autocomplete="country-name" required />
+              <input v-model.trim="form.country" autocomplete="billing country-name" required />
             </label>
           </div>
         </fieldset>
@@ -82,52 +95,99 @@ function submitDemoOrder() {
           <div class="fields">
             <label class="field field-wide">
               <span>Name auf der Karte</span>
-              <input v-model.trim="form.cardholder" autocomplete="off" required />
+              <input v-model.trim="form.cardholder" autocomplete="cc-name" required />
             </label>
-            <label class="field field-wide">
-              <span>Kartennummer</span>
+            <div class="field field-wide">
+              <label for="card-number">Kartennummer</label>
               <input
+                id="card-number"
                 v-model.trim="form.cardNumber"
                 type="text"
                 inputmode="numeric"
-                autocomplete="off"
+                autocomplete="cc-number"
                 maxlength="23"
-                pattern="[0-9 ]{12,23}"
-                placeholder="Nur Testdaten eingeben"
+                pattern="([0-9] ?){12,19}"
+                placeholder="1234 5678 9012 3456"
+                title="Geben Sie 12 bis 19 Ziffern ein; Leerzeichen sind optional."
+                aria-describedby="card-number-hint"
                 required
               />
-            </label>
-            <label class="field">
-              <span>Ablaufdatum (MM/JJ)</span>
+              <span class="field-hint" id="card-number-hint">12 bis 19 Ziffern; Leerzeichen sind optional.</span>
+            </div>
+            <div class="field">
+              <label for="expiry">Ablaufdatum (MM/JJ)</label>
               <input
+                id="expiry"
                 v-model.trim="form.expiry"
                 type="text"
                 inputmode="numeric"
-                autocomplete="off"
+                autocomplete="cc-exp"
                 maxlength="5"
                 pattern="(0[1-9]|1[0-2])/[0-9]{2}"
                 placeholder="MM/JJ"
+                title="Verwenden Sie das Format MM/JJ, zum Beispiel 08/29."
+                aria-describedby="expiry-hint"
                 required
               />
-            </label>
-            <label class="field">
-              <span>Prüfnummer (CVC)</span>
+              <span class="field-hint" id="expiry-hint">Monat/Jahr, zum Beispiel 08/29.</span>
+            </div>
+            <div class="field">
+              <label for="cvc">Prüfnummer (CVC)</label>
               <input
+                id="cvc"
                 v-model.trim="form.cvc"
                 type="password"
                 inputmode="numeric"
-                autocomplete="off"
+                autocomplete="cc-csc"
                 minlength="3"
                 maxlength="4"
                 pattern="[0-9]{3,4}"
+                title="Geben Sie 3 bis 4 Ziffern ein."
+                aria-describedby="cvc-hint"
                 required
               />
-            </label>
+              <span class="field-hint" id="cvc-hint">3 bis 4 Ziffern.</span>
+            </div>
           </div>
         </fieldset>
 
-        <button class="submit-button" type="submit">Bestellen</button>
+        <button class="submit-button" type="submit">Bestellung überprüfen</button>
       </form>
+
+      <section v-else class="checkout-review" aria-labelledby="review-title">
+        <h2 id="review-title">Bestellung überprüfen</h2>
+        <p role="status">Prüfe deine Angaben vor dem Bestellen. Du kannst sie noch bearbeiten.</p>
+        <dl class="review-details">
+          <div>
+            <dt>Name</dt>
+            <dd>{{ form.name }}</dd>
+          </div>
+          <div>
+            <dt>E-Mail</dt>
+            <dd>{{ form.email }}</dd>
+          </div>
+          <div>
+            <dt>Rechnungsadresse</dt>
+            <dd>{{ form.street }}, {{ form.postalCode }} {{ form.city }}, {{ form.country }}</dd>
+          </div>
+          <div>
+            <dt>Name auf der Karte</dt>
+            <dd>{{ form.cardholder }}</dd>
+          </div>
+          <div>
+            <dt>Kartennummer</dt>
+            <dd>Endet auf {{ form.cardNumber.replace(/\D/g, '').slice(-4) }}</dd>
+          </div>
+          <div>
+            <dt>Ablaufdatum</dt>
+            <dd>{{ form.expiry }}</dd>
+          </div>
+        </dl>
+        <div class="review-actions">
+          <button class="edit-button" type="button" @click="editOrder">Zurück und bearbeiten</button>
+          <button class="submit-button" type="button" accesskey="t" @click="submitDemoOrder">Bestellen</button>
+        </div>
+      </section>
 
       <aside class="order-summary" aria-labelledby="order-title">
         <h2 id="order-title">Bestellübersicht</h2>
@@ -182,6 +242,7 @@ function submitDemoOrder() {
 
 fieldset,
 .order-summary,
+.checkout-review,
 .confirmation {
   min-width: 0;
   padding: 1.25rem;
@@ -207,6 +268,10 @@ legend {
   gap: 0.35rem;
 }
 
+.field-hint {
+  font-size: 0.875rem;
+}
+
 .field-wide {
   grid-column: 1 / -1;
 }
@@ -223,9 +288,10 @@ legend {
   font: inherit;
 }
 
-.field input:focus {
-  outline: 2px solid var(--color-orange);
-  outline-offset: 1px;
+.field input:focus-visible {
+  outline: 2px solid var(--color-main);
+  outline-offset: 0;
+  box-shadow: 0 0 0 4px var(--color-on-orange);
 }
 
 .submit-button {
@@ -244,6 +310,55 @@ legend {
 .submit-button:hover {
   background: var(--color-orange);
   color: var(--color-on-orange);
+}
+
+.submit-button:focus-visible {
+  outline: 2px solid var(--color-main);
+  outline-offset: 0;
+  box-shadow: 0 0 0 4px var(--color-on-orange);
+}
+
+.submit-button:hover:focus-visible {
+  outline-color: var(--color-on-orange);
+  box-shadow: 0 0 0 4px var(--color-main);
+}
+
+.edit-button:focus-visible {
+  outline: 2px solid var(--color-main);
+  outline-offset: 0;
+  box-shadow: 0 0 0 4px var(--color-on-orange);
+}
+
+.edit-button {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--color-green);
+  border-radius: 0.4rem;
+  background: var(--color-main);
+  color: var(--color-green);
+  font: inherit;
+  cursor: pointer;
+  box-shadow: var(--shadow-control);
+}
+
+.review-details {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+
+.review-details > div {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.review-details dd {
+  margin: 0;
+}
+
+.review-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
 }
 
 .price {
@@ -300,7 +415,18 @@ legend {
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 600px) {
+  .checkout {
+    margin: 2rem auto;
+  }
+
+  fieldset,
+  .order-summary,
+  .checkout-review,
+  .confirmation {
+    padding: 1rem;
+  }
+
   .fields {
     grid-template-columns: 1fr;
   }

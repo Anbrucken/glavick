@@ -18,7 +18,7 @@ defineProps({
   },
   description: {
     type: String,
-    required: true,
+    default: '',
   },
   niceClasses: {
     type: Array,
@@ -44,8 +44,13 @@ defineProps({
     <div class="brand-details">
       <h2 v-if="brandName" class="brand-name">{{ brandName }}</h2>
       <p><strong>Markenart:</strong> {{ brandType }}</p>
-      <p>{{ description }}</p>
-      <section class="nice-classes" aria-label="Nizza-Klassen und Begründungen">
+      <p v-if="description || $slots.description">
+        <slot name="description">{{ description }}</slot>
+      </p>
+      <section
+        class="nice-classes"
+        :aria-label="'Nizza-Klassen und Begründungen für ' + (brandName || brandType)"
+      >
         <h3>Nizza-Klassen</h3>
         <ul>
           <li v-for="niceClass in niceClasses" :key="niceClass.number">
