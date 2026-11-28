@@ -1,3 +1,5 @@
+import '@fontsource-variable/roboto/wght.css'
+import '@fontsource-variable/roboto/wght-italic.css'
 import './assets/main.css'
 
 import { createApp } from 'vue'

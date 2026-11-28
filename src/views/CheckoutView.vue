@@ -43,7 +43,7 @@ function submitDemoOrder() {
 
     <div v-if="submitted" class="confirmation" role="status">
       <h2>Bestellt</h2>
-      <p>Deine Bestellung wurde aufgegeben und weitere Instruktionen sollten innerhalb der nächsten 24h via E-Mail folgen.</p>
+      <p>Deine Bestellung wurde bestätigt. Weitere Informationen  sollten innerhalb  der nächsten 24 Stunden per E-Mail an {{ form.email }} folgen.</p>
       <RouterLink class="back-link" to="/store">Zurück zum Store</RouterLink>
     </div>
 
@@ -183,6 +183,9 @@ function submitDemoOrder() {
             <dd>{{ form.expiry }}</dd>
           </div>
         </dl>
+        <p class="processing-information">
+          Informationen zur Verarbeitung Ihrer personenbezogenen Daten finden Sie in unserer <RouterLink to="/privacy-policy">Datenschutzerklärung</RouterLink>.
+        </p>
         <div class="review-actions">
           <button class="edit-button" type="button" @click="editOrder">Zurück und bearbeiten</button>
           <button class="submit-button" type="button" accesskey="t" @click="submitDemoOrder">Bestellen</button>
@@ -359,6 +362,10 @@ legend {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
+}
+
+.processing-information {
+  margin: 1rem 0;
 }
 
 .price {
