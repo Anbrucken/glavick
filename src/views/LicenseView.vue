@@ -22,16 +22,16 @@
       nicht gesetzlich zulässig ist.
     </p>
 
-    <h2>Schriftlizenzen</h2>
+    <h2>Fontlizenzen</h2>
     <ul>
       <li>
-        Noto Sans Mono (Cover): Copyright © 2022 Christian Robertson,
+        Noto Sans Mono (Cover): Copyright © 2022 Steve Matteson with Reserved Font Name: Noto Sans,
         lizenziert unter der
         <a href="https://raw.githubusercontent.com/google/fonts/main/ofl/notosansmono/OFL.txt">SIL Open Font License, Version 1.1</a>.
         <a href="https://github.com/notofonts/latin-greek-cyrillic">Projektseite</a>
       </li>
       <li>
-        Roboto (Website): Copyright © 2011 The Roboto Project Authors,
+        Roboto (Website): Copyright © 2011 Christian Robertson with Reserved Font Name: Roboto,
         lizenziert unter der
         <a href="https://raw.githubusercontent.com/google/fonts/main/ofl/roboto/OFL.txt">SIL Open Font License, Version 1.1</a>.
         <a href="https://github.com/googlefonts/roboto-classic">Projektseite</a>
