@@ -1,3 +1,4 @@
+import { nextTick } from 'vue'
 import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
 
@@ -67,8 +68,14 @@ const router = createRouter({
   ],
 })
 
-router.afterEach((to) => {
+router.afterEach(async (to, from, failure) => {
+  if (failure) return
+
   document.title = `${to.meta.title ?? 'Glavick'} | Glavick`
+  if (from.matched.length === 0) return
+
+  await nextTick()
+  document.getElementById('page-title')?.focus()
 })
 
 export default router

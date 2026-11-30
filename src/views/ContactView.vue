@@ -4,7 +4,7 @@
 
 <template>
   <main>
-   <h1>Impressum</h1>
+   <h1 id="page-title" tabindex="-1">Impressum</h1>
    <p>Glavick GmbH</p>
    <p>Gruberstraße 1 <br> 4020 Linz <br> Österreich</p>
    <p>zusätzliche Angaben bezüglich § 5 ECG: </p>

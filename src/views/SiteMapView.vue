@@ -1,6 +1,6 @@
 <template>
   <main class="site-map">
-    <h1>Seitenübersicht</h1>
+    <h1 id="page-title" tabindex="-1">Seitenübersicht</h1>
 
     <section aria-labelledby="main-pages-title">
       <h2 id="main-pages-title">Seiten</h2>

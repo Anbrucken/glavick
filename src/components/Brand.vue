@@ -42,7 +42,7 @@ defineProps({
       :alt="brandImageAlt || `Bildmarke ${brandName}`"
     />
     <div class="brand-details">
-      <h2 v-if="brandName" class="brand-name">{{ brandName }}</h2>
+      <h2 class="brand-name">{{ brandName || brandType }}</h2>
       <p><strong>Markenart:</strong> {{ brandType }}</p>
       <p v-if="description || $slots.description">
         <slot name="description">{{ description }}</slot>
@@ -71,7 +71,6 @@ defineProps({
   gap: 1.5rem;
   padding: 1.5rem;
   border: 1px solid var(--color-border);
-  border-left: 0.35rem solid var(--color-green);
   border-radius: 0.5rem;
   background: var(--color-surface-raised);
   box-shadow: var(--shadow-card);

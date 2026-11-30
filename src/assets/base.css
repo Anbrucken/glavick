@@ -28,23 +28,23 @@
 *::after {
   box-sizing: border-box;
   margin: 0;
-  font-weight: normal;
 }
 
 body {
-  min-height: 100vh;
   color: var(--color-text);
   background: var(--color-background);
   line-height: 1.6;
   font-family: 'Roboto Variable';
-  font-size: 15px;
+  font-size: 16px;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
-h1{
-    font-weight: bold;
+
+h1 {
+  font-weight: 700;
 }
+
 h1,
 h2,
 h3 {

@@ -4,7 +4,7 @@
 
 <template>
   <main class="privacy-policy">
-    <h1>Datenschutzerklärung</h1>
+    <h1 id="page-title" tabindex="-1">Datenschutzerklärung</h1>
 
     <section aria-labelledby="responsible-title">
       <h2 id="responsible-title">Verantwortliche Stelle</h2>

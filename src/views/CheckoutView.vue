@@ -4,6 +4,7 @@ import { nextTick, reactive, ref } from 'vue'
 const submitted = ref(false)
 const reviewing = ref(false)
 const nameInput = ref(null)
+const reviewTitle = ref(null)
 const form = reactive({
   name: '',
   email: '',
@@ -17,8 +18,10 @@ const form = reactive({
   cvc: '',
 })
 
-function reviewOrder() {
+async function reviewOrder() {
   reviewing.value = true
+  await nextTick()
+  reviewTitle.value?.focus()
 }
 
 async function editOrder() {
@@ -39,7 +42,7 @@ function submitDemoOrder() {
 
 <template>
   <main class="checkout">
-    <h1>Dein Einkauf</h1>
+    <h1 id="page-title" tabindex="-1">Dein Einkauf</h1>
 
     <div v-if="submitted" class="confirmation" role="status">
       <h2>Bestellt</h2>
@@ -155,7 +158,7 @@ function submitDemoOrder() {
       </form>
 
       <section v-else class="checkout-review" aria-labelledby="review-title">
-        <h2 id="review-title">Bestellung überprüfen</h2>
+        <h2 id="review-title" ref="reviewTitle" tabindex="-1">Bestellung überprüfen</h2>
         <p role="status">Prüfe deine Angaben vor dem Bestellen. Du kannst sie noch bearbeiten.</p>
         <dl class="review-details">
           <div>
@@ -186,10 +189,15 @@ function submitDemoOrder() {
         <p class="processing-information">
           Informationen zur Verarbeitung Ihrer personenbezogenen Daten finden Sie in unserer <RouterLink to="/privacy-policy">Datenschutzerklärung</RouterLink>.
         </p>
-        <div class="review-actions">
+        <form class="review-actions" @submit.prevent="submitDemoOrder">
           <button class="edit-button" type="button" @click="editOrder">Zurück und bearbeiten</button>
-          <button class="submit-button" type="button" accesskey="t" @click="submitDemoOrder">Bestellen</button>
-        </div>
+          <button class="submit-button" type="submit" accesskey="t">Bestellen</button>
+          <div class="license-acceptance">
+            <input id="license-acceptance" type="checkbox" required />
+            <label for="license-acceptance">Ich habe die Lizenz gelesen und akzeptiere sie.</label>
+            <RouterLink to="/license">Lizenzbedingungen ansehen</RouterLink>
+          </div>
+        </form>
       </section>
 
       <aside class="order-summary" aria-labelledby="order-title">
@@ -220,15 +228,6 @@ function submitDemoOrder() {
 .checkout {
   max-width: 64rem;
   margin: 3rem auto;
-}
-
-.notice {
-  margin: 1.5rem 0;
-  padding: 1rem;
-  border: 1px solid var(--color-orange);
-  border-radius: 0.4rem;
-  background: var(--color-background-soft);
-  color: var(--color-text);
 }
 
 .checkout-layout {
@@ -310,26 +309,20 @@ legend {
   box-shadow: var(--shadow-control);
 }
 
-.submit-button:hover {
-  background: var(--color-orange);
-  color: var(--color-on-orange);
-}
-
 .submit-button:focus-visible {
   outline: 2px solid var(--color-main);
   outline-offset: 0;
   box-shadow: 0 0 0 4px var(--color-on-orange);
 }
 
+.submit-button:hover {
+  background: var(--color-orange);
+  color: var(--color-on-orange);
+}
+
 .submit-button:hover:focus-visible {
   outline-color: var(--color-on-orange);
   box-shadow: 0 0 0 4px var(--color-main);
-}
-
-.edit-button:focus-visible {
-  outline: 2px solid var(--color-main);
-  outline-offset: 0;
-  box-shadow: 0 0 0 4px var(--color-on-orange);
 }
 
 .edit-button {
@@ -341,6 +334,12 @@ legend {
   font: inherit;
   cursor: pointer;
   box-shadow: var(--shadow-control);
+}
+
+.edit-button:focus-visible {
+  outline: 2px solid var(--color-main);
+  outline-offset: 0;
+  box-shadow: 0 0 0 4px var(--color-on-orange);
 }
 
 .review-details {
@@ -361,17 +360,28 @@ legend {
 .review-actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: flex-start;
   gap: 0.75rem;
+}
+
+.license-acceptance {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: 0.25rem 0.5rem;
+  flex: 1 0 100%;
+}
+
+.license-acceptance input {
+  margin-top: 0.4rem;
+}
+
+.license-acceptance a {
+  grid-column: 2;
 }
 
 .processing-information {
   margin: 1rem 0;
-}
-
-.price {
-  margin-top: 1rem;
-  font-size: 1.5rem;
-  font-weight: 700;
 }
 
 .order-totals {

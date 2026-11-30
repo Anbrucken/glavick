@@ -1,12 +1,9 @@
 <template>
   <main class="accessibility-statement">
-    <h1>Erklärung zur Barrierefreiheit</h1>
+    <h1 id="page-title" tabindex="-1">Erklärung zur Barrierefreiheit</h1>
 
     <p>
-      Die Glavick GmbH ist bemüht, ihre Website im Einklang mit dem
-      Barrierefreiheitsgesetz (BaFG) idgF zur Umsetzung der europäischen
-      Barrierefreiheitsrichtlinie (RL 2019/882) über die Barrierefreiheitsanforderungen von
-      Produkten und Dienstleistungen barrierefrei zugänglich zu machen.
+      Die Glavick GmbH ist bemüht, ihre Website im Einklang mit dem Barrierefreiheitsgesetz (BaFG) idgF ihre Produkte und Dienstleistungen barrierefrei zugänglich zu machen.
     </p>
     <p>
       Diese Erklärung zur Barrierefreiheit gilt für
