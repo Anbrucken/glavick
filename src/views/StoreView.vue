@@ -23,6 +23,7 @@
         </div>
         <div class="game-description">
             <h2>Erlebe die GLV-38 Spoonbill hautnah!</h2>
+            <p>In diesem Simulator bekommst du den Nervenkitzel eines Einsatzes in einem modernen Überschall-Jagdbomber zu spüren!</p>
             <p>Die Spoonbill ist ein Jagdbomber mit einem sehr markanten System für elektronische Kriegsführung, das in der Nase verbaut ist. Der Spitzname "Spoonbill" leitet sich vom gleichnamigen Vogel (dt. Löffler) ab, dessen Schnabelspitze der Nase des Fliegers ähnelt. </p>
             <figure class="spoonbill-figure">
                 <img class="spoonbill-photo" src="@/assets/images/spoonbill.jpg" alt="Bild eines Löfflers">
@@ -32,135 +33,69 @@
                     <a class="link" rel="license" href="https://creativecommons.org/licenses/by-sa/3.0/deed.de" lang="en">CC BY-SA 3.0 Unported</a>.
                 </figcaption>
             </figure>
-            <section class="weapon-section" aria-labelledby="weapon-title">
-                <h3 id="weapon-title">Waffengattungen der Spoonbill</h3>
-                <div class="weapon-table-wrapper" role="region" aria-label="Waffentabelle – horizontal scrollbarer Bereich" tabindex="0">
-                <table class="weapon-table">
-                    <caption>Übersicht der Waffengattungen</caption>
-                    <thead>
-                        <tr>
-                            <th scope="col">Waffengattung</th>
-                            <th scope="col">Typ</th>
-                            <th scope="col">Foto</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>30mm Bordkanone</td>
-                            <td><abbr lang="fr" title="Groupement industriel des armements terrestres">GIAT</abbr>-30-M791</td>
-                            <td>
-                                <figure class="weapon-photo-figure">
-                                    <img class="weapon-photo" src="@/assets/images/weapons/giat-30-m791.jpg" alt="30-mm-GIAT-30-Kanone für eine Dassault Rafale, ausgestellt" loading="lazy" decoding="async">
-                                    <figcaption>
-                                        <a class="link" href="https://commons.wikimedia.org/wiki/File:DEFA_791_cannon_for_the_Dassault_Rafale_fighter.jpg" lang="en">DEFA 791 cannon for the Dassault Rafale fighter</a>
-                                        von David Monniaux, via Wikimedia Commons, lizenziert unter
-                                        <a class="link" rel="license" href="https://creativecommons.org/licenses/by-sa/3.0/deed.de" lang="en">CC BY-SA 3.0 Unported</a>.
-                                    </figcaption>
-                                </figure>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>Luft-Luft-Rakete mit Infrarotsuchkopf</td>
-                            <td><abbr lang="en" title="Infrared Imaging System – Tail/Thrust vector-controlled">IRIS-T</abbr></td>
-                            <td>
-                                <figure class="weapon-photo-figure">
-                                    <img class="weapon-photo" src="@/assets/images/weapons/iris-t.JPG" alt="IRIS-T-Lenkflugkörper bei einer Ausstellung vor einem Eurofighter" loading="lazy" decoding="async">
-                                    <figcaption>
-                                        <a class="link" href="https://commons.wikimedia.org/wiki/File:IRIS-T_expo_front.JPG" lang="en">IRIS-T expo front</a>
-                                        von HaraF, via Wikimedia Commons, lizenziert unter
-                                        <a class="link" rel="license" href="https://creativecommons.org/licenses/by-sa/3.0/deed.de" lang="en">CC BY-SA 3.0 Unported</a>.
-                                    </figcaption>
-                                </figure>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>Luft-Luft-Rakete mit aktiver Radarzielsuche</td>
-                            <td><span lang="en">Meteor</span></td>
-                            <td>
-                                <figure class="weapon-photo-figure">
-                                    <img class="weapon-photo" src="@/assets/images/weapons/meteor.JPG" alt="Meteor-Luft-Luft-Lenkflugkörper als inertes Ausstellungsstück" loading="lazy" decoding="async">
-                                    <figcaption>
-                                        <a class="link" href="https://commons.wikimedia.org/wiki/File:ILA_2008_PD_446.JPG" lang="en">ILA 2008 PD 446</a>
-                                        von ILA-boy, via Wikimedia Commons, gemeinfrei (Public Domain).
-                                    </figcaption>
-                                </figure>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>Anti-Radar-Rakete</td>
-                            <td><abbr lang="en" title="Air-Launched Anti-Radiation Missile">ALARM</abbr></td>
-                            <td>
-                                <figure class="weapon-photo-figure">
-                                    <img class="weapon-photo" src="@/assets/images/weapons/alarm.jpg" alt="ALARM-Anti-Radar-Rakete im RAF Museum Hendon" loading="lazy" decoding="async">
-                                    <figcaption>
-                                        <a class="link" href="https://commons.wikimedia.org/wiki/File:ALARM-Hendon.jpg" lang="en">ALARM-Hendon</a>
-                                        von Corrado Baldassi, via Wikimedia Commons, lizenziert unter
-                                        <a class="link" rel="license" href="https://creativecommons.org/licenses/by-sa/3.0/deed.de" lang="en">CC BY-SA 3.0 Unported</a>.
-                                    </figcaption>
-                                </figure>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>Freifallbomben</td>
-                            <td colspan="2">
-                                <abbr lang="en" title="Mark">Mk</abbr> 82,
-                                <abbr lang="en" title="Mark">Mk</abbr> 83,
-                                <abbr lang="en" title="Mark">Mk</abbr> 84
-                                in gebremsten und ungebremsten Ausführungen.
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>Präzisionsgelenkte Bomben</td>
-                            <td colspan="2">
-                                <abbr lang="en" title="Laser Joint Direct Attack Munition">LJDAM</abbr>,
-                                <abbr lang="en" title="Joint Direct Attack Munition">JDAM</abbr>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>Luft-Boden-Marschflugkörper</td>
-                            <td>Taurus</td>
-                            <td>
-                                <figure class="weapon-photo-figure">
-                                    <img class="weapon-photo" src="@/assets/images/weapons/taurus.JPG" alt="Taurus-Marschflugkörper auf der ILA 2006" loading="lazy" decoding="async">
-                                    <figcaption>
-                                        <a class="link" href="https://commons.wikimedia.org/wiki/File:Taurus_ILA2006.JPG" lang="en">Taurus ILA2006</a>
-                                        von axesofevil2000, via Wikimedia Commons, gemeinfrei (Public Domain).
-                                    </figcaption>
-                                </figure>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>Streumunition</td>
-                            <td>
-                                <abbr lang="en" title="Cluster Bomb Unit">CBU</abbr>-105
-                                <abbr lang="en" title="Wind-Corrected Munitions Dispenser">WCMD</abbr>
-                            </td>
-                            <td>
-                                <figure class="weapon-photo-figure">
-                                    <img class="weapon-photo" src="@/assets/images/weapons/cbu-105.jpg" alt="CBU-105-Streubombe an einem Messestand auf der Singapore Airshow" loading="lazy" decoding="async">
-                                    <figcaption>
-                                        <a class="link" href="https://commons.wikimedia.org/wiki/File:CBU-105_SFW.jpg" lang="en">CBU-105 SFW</a>
-                                        von Texcoco, via Wikimedia Commons, gemeinfrei (Public Domain).
-                                    </figcaption>
-                                </figure>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td colspan="3">Anmerkung: Aufgrund fehlender Lizenzen können einige der hier genannten Typen nicht unter ihrem realen Namen und Aussehen in der Simulation erscheinen. Werden aber durch fiktive Varianten so nah wie möglich angenähert.</td>
-                        </tr>
-                    </tbody>
-                </table>
+            <section class="technical-details" aria-labelledby="technical-details-title">
+                <h3 id="technical-details-title">Technische Details</h3>
+                <div class="table-wrapper" role="region" aria-label="Technische Details – horizontal scrollbarer Bereich" tabindex="0">
+                    <table class="data-table">
+                        <caption>Technische Daten</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Merkmal</th>
+                                <th scope="col">Angabe</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Typ</td><td>Jagdbomber</td></tr>
+                            <tr><td>Länge</td><td>19,43m</td></tr>
+                            <tr><td>Spannweite</td><td>13,05m</td></tr>
+                            <tr><td>Gewicht</td><td>14.379kg (leer), 36.741kg (max)</td></tr>
+                            <tr><td>Höchstgeschwindigkeit</td><td>Mach 2.8 auf optimaler Höhe</td></tr>
+                            <tr><td>Dienstgipfelhöhe</td><td>19.720m</td></tr>
+                            <tr><td>Reichweite</td><td>2000km (ohne Zusatztanks), 4500km (mit Abwurftanks)</td></tr>
+                        </tbody>
+                    </table>
                 </div>
             </section>
-            <p>Hauptmerkmale der Simulation: </p>
-            <ul>
-                <li>Vollständige (<span lang="en">full-fidelity</span>) Simulation des Cockpits der GLV-38 (sämtliche Knöpfe, Hebel, Displays, Instrumente, etc. sind interaktiv)</li>
-                <li>Detaillierte Simulation von (Flug)verhalten, Bewaffnung, Radar und elektronischer Kriegsführung aller simulierten Luft-, Land- und Seeeinheiten</li>
-                <li>Detaillierte Karte des Baltikums inkl. Südfinnland und Oblast Leningrad.</li>
-                <li>Dynamische Kampagne mit sich entwickelnden Frontlinien, Lagerbeständen, usw.</li>
-                <li><span lang="en">COOP</span> Mehrspieler, sowohl als <span lang="en">Co-Pilot</span>/<abbr title="Waffensystemoffizier">WSO</abbr> als auch in getrennten Flugzeugen als <span lang="en">Wingman/Wingwoman</span> </li>
-                <li>Gratis enthalten: Ausführliches digitales Handbuch sowohl zur Simulation an sich als auch zur GLV-38</li>
-            </ul>
+            <section class="weapon-section" aria-labelledby="weapon-title">
+                <h3 id="weapon-title">Bewaffnung</h3>
+                <p>Die folgende Bewaffnung wird durch fiktive Waffensysteme simuliert:</p>
+                <ul>
+                    <li>30-mm-Bordkanone</li>
+                    <li>Luft-Luft-Raketen mit Infrarotsuchkopf</li>
+                    <li>Luft-Luft-Raketen mit aktiver Radarzielsuche</li>
+                    <li>Anti-Radar-Raketen</li>
+                    <li>Freifallbomben</li>
+                    <li>Präzisionsgelenkte Bomben</li>
+                    <li>Luft-Boden-Marschflugkörper</li>
+                    <li>Streumunition</li>
+                </ul>
+                <p><RouterLink class="link" :to="{ name: 'about', hash: '#weapon-table' }">Diese Bewaffnung sollte die reale Spoonbill, laut den Plänen, mit sich führen.</RouterLink></p>
+            </section>
+            <section class="technical-details" aria-labelledby="sensor-title">
+                <h3 id="sensor-title">Sensoren und Selbstverteidigungssysteme</h3>
+                <ul>
+                    <li><abbr title="Active Electronically Scanned Array" lang="en">AESA</abbr>-Radarsystem</li>
+                    <li>Zielbehälter</li>
+                    <li>Infrarotzielsystem</li>
+                    <li>Laserwarnsystem</li>
+                    <li>Raketenwarnsystem</li>
+                    <li>Radarwarnsystem</li>
+                    <li>Schleppstörsender</li>
+                    <li>Radarstörsystem</li>
+                    <li>Täuschkörperwerfer</li>
+                </ul>
+            </section>
+            <section class="simulation-details" aria-labelledby="simulation-title">
+                <h3 id="simulation-title">Hauptmerkmale der Simulation: </h3>
+                <ul>
+                    <li>Vollständige (<span lang="en">full-fidelity</span>) Simulation des Cockpits der GLV-38 (sämtliche Knöpfe, Hebel, Displays, Instrumente, etc. sind interaktiv).</li>
+                    <li>Detaillierte Simulation von (Flug)verhalten, Bewaffnung, Radar und elektronischer Kriegsführung aller simulierten Luft-, Land- und Seeeinheiten.</li>
+                    <li>Detaillierte Karte des Baltikums inkl. Südfinnland und den Oblasten Leningrad und Pskow (ca. 475.000km²).</li>
+                    <li>Dynamische Kampagne mit sich entwickelnden Frontlinien, Lagerbeständen, usw.</li>
+                    <li><span lang="en">COOP</span> Mehrspieler, sowohl als <span lang="en">Co-Pilot</span>/<abbr title="Waffensystemoffizier">WSO</abbr> als auch in getrennten Flugzeugen als <span lang="en">Wingman/Wingwoman</span>. </li>
+                    <li>Gratis enthalten: Ausführliches digitales Handbuch sowohl zur Simulation an sich als auch zur GLV-38.</li>
+                </ul>
+            </section>
         </div>
 
     </div>
@@ -272,60 +207,42 @@ main > h1 {
     font-size: 0.875rem;
 }
 
-.weapon-section {
+.technical-details {
     margin-block: 1.5rem;
 }
 
-.weapon-section h3 {
+.technical-details h3 {
     margin-bottom: 0.5rem;
 }
 
-.weapon-table {
+.data-table {
     width: 100%;
     border-collapse: collapse;
     text-align: left;
 }
 
-.weapon-table-wrapper {
+.table-wrapper {
     overflow-x: auto;
 }
 
-.weapon-table-wrapper:focus-visible {
+.table-wrapper:focus-visible {
     outline-offset: 3px;
 }
 
-.weapon-table caption {
+.data-table caption {
     margin-bottom: 0.5rem;
     text-align: left;
 }
 
-.weapon-table th,
-.weapon-table td {
+.data-table th,
+.data-table td {
     padding: 0.65rem 0.75rem;
     border: 1px solid var(--color-border);
 }
 
-.weapon-table th {
+.data-table th {
     background: var(--color-surface-raised);
     color: var(--color-heading);
-}
-
-.weapon-photo-figure {
-    display: grid;
-    gap: 0.35rem;
-    margin: 0;
-}
-
-.weapon-photo {
-    display: block;
-    width: min(100%, 16rem);
-    height: auto;
-}
-
-.weapon-photo-figure figcaption {
-    max-width: 24rem;
-    font-size: 0.8rem;
-    line-height: 1.4;
 }
 
 @media (max-width: 600px) {

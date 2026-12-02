@@ -4,6 +4,9 @@ import HomeView from '../views/HomeView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
+  scrollBehavior(to) {
+    if (to.hash) return { el: to.hash }
+  },
   routes: [
     {
       path: '/',
@@ -75,7 +78,10 @@ router.afterEach(async (to, from, failure) => {
   if (from.matched.length === 0) return
 
   await nextTick()
-  document.getElementById('page-title')?.focus()
+  const focusTarget = to.hash
+    ? document.getElementById(to.hash.slice(1))
+    : document.getElementById('page-title')
+  focusTarget?.focus()
 })
 
 export default router
