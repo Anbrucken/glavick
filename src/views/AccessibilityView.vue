@@ -3,7 +3,7 @@
     <h1 id="page-title" tabindex="-1">Erklärung zur Barrierefreiheit</h1>
 
     <p>
-      Die Glavick GmbH ist bemüht, ihre Website im Einklang mit dem Barrierefreiheitsgesetz (BaFG) idgF ihre Produkte und Dienstleistungen barrierefrei zugänglich zu machen.
+      Die Glavick GmbH ist bemüht, ihre Website, ihre Produkte und Dienstleistungen im Einklang mit dem Barrierefreiheitsgesetz (BaFG) barrierefrei zugänglich zu machen.
     </p>
     <p>
       Diese Erklärung zur Barrierefreiheit gilt für
@@ -66,7 +66,7 @@
         Die Erklärung wurde auf Grundlage einer von der Glavick GmbH durchgeführten
         Selbstbewertung (mit automatisierten Prüfwerkzeugen und manueller Prüfung) erstellt.
       </p>
-      <p>Diese Erklärung wurde zuletzt am 27.11.2026 überprüft.</p>
+      <p>Diese Erklärung wurde zuletzt am 2.12.2026 überprüft.</p>
     </section>
   </main>
 </template>
