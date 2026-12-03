@@ -164,7 +164,7 @@ const COLOUR_DESCRIPTION = {
       </div>
       <div class="weapon-note">
         <h4 id="weapon-note-title">Anmerkung</h4>
-        <p>Anmerkung: Die hier genannten Typen gehören den jeweiligen Herstellern, die in keinster Weise eine Verbindung zu der Glavick GmbH pflegen. SPOONBILL</p>
+        <p>Die hier genannten Typen gehören den jeweiligen Herstellern, die in keinster Weise eine Verbindung zu der Glavick GmbH pflegen. SPOONBILL</p>
       </div>
       </section>
     </section>
